@@ -272,6 +272,17 @@ namespace ElMinero.Editor
                 }
             }
 
+            // Controles táctiles móviles (Joystick y Botón de Salto)
+            if (Directory.Exists("Assets/Sprites/UI/Controles"))
+            {
+                string[] ctrlFiles = Directory.GetFiles("Assets/Sprites/UI/Controles", "*.png");
+                foreach (var ctrlPath in ctrlFiles)
+                {
+                    string unityPath = ctrlPath.Replace('\\', '/');
+                    ConfigurarSingleSprite(unityPath, pivotCenter);
+                }
+            }
+
             // Insignia x2: 2 cuadros de 32x16
             SliceGrid("Assets/Sprites/UI/Insignia_x2.png", 32, 16, pivotCenter, SpriteAlignment.Center);
 

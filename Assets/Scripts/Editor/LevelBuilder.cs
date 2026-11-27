@@ -1349,26 +1349,80 @@ namespace ElMinero.Editor
             rectTr.offsetMax = Vector2.zero;
 
             var touch = touchRoot.AddComponent<TouchControls>();
+
+            // 1. JOYSTICK VIRTUAL DE MOVIMIENTO (Esquina inferior izquierda)
+            GameObject joystickObj = new GameObject("Joystick_Movimiento");
+            joystickObj.transform.SetParent(touchRoot.transform, false);
+            var rtJoy = joystickObj.AddComponent<RectTransform>();
+            rtJoy.anchorMin = Vector2.zero;
+            rtJoy.anchorMax = Vector2.zero;
+            rtJoy.pivot = new Vector2(0.5f, 0.5f);
+            rtJoy.anchoredPosition = new Vector2(230f, 210f);
+            rtJoy.sizeDelta = new Vector2(220f, 220f);
+
+            var imgJoyBase = joystickObj.AddComponent<Image>();
+            imgJoyBase.sprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/UI/Controles/Joystick_Base.png");
+            imgJoyBase.color = new Color(1f, 1f, 1f, 0.90f);
+            imgJoyBase.raycastTarget = true;
+
+            GameObject handleObj = new GameObject("Palanca");
+            handleObj.transform.SetParent(joystickObj.transform, false);
+            var rtHandle = handleObj.AddComponent<RectTransform>();
+            rtHandle.anchorMin = new Vector2(0.5f, 0.5f);
+            rtHandle.anchorMax = new Vector2(0.5f, 0.5f);
+            rtHandle.pivot = new Vector2(0.5f, 0.5f);
+            rtHandle.anchoredPosition = Vector2.zero;
+            rtHandle.sizeDelta = new Vector2(100f, 100f);
+
+            var imgHandle = handleObj.AddComponent<Image>();
+            imgHandle.sprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/UI/Controles/Joystick_Palanca.png");
+            imgHandle.color = Color.white;
+            imgHandle.raycastTarget = false;
+
+            var joyComp = joystickObj.AddComponent<VirtualJoystick>();
+            var soJoy = new SerializedObject(joyComp);
+            soJoy.FindProperty("baseRect").objectReferenceValue = rtJoy;
+            soJoy.FindProperty("handleRect").objectReferenceValue = rtHandle;
+            soJoy.FindProperty("movementRange").floatValue = 75f;
+            soJoy.FindProperty("deadzone").floatValue = 0.12f;
+            soJoy.FindProperty("inputHandler").objectReferenceValue = inputHandler;
+            soJoy.ApplyModifiedProperties();
+
+            // 2. BOTÓN VIRTUAL DE SALTO (Esquina inferior derecha)
+            GameObject btnJumpObj = new GameObject("Boton_Salto_Tactil");
+            btnJumpObj.transform.SetParent(touchRoot.transform, false);
+            var rtJump = btnJumpObj.AddComponent<RectTransform>();
+            rtJump.anchorMin = new Vector2(1f, 0f);
+            rtJump.anchorMax = new Vector2(1f, 0f);
+            rtJump.pivot = new Vector2(0.5f, 0.5f);
+            rtJump.anchoredPosition = new Vector2(-220f, 210f);
+            rtJump.sizeDelta = new Vector2(190f, 190f);
+
+            var imgJump = btnJumpObj.AddComponent<Image>();
+            var spJumpNorm = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/UI/Controles/Boton_Salto_Tactil.png");
+            var spJumpPres = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/UI/Controles/Boton_Salto_Tactil_Presionado.png");
+            imgJump.sprite = spJumpNorm;
+            imgJump.color = new Color(1f, 1f, 1f, 0.92f);
+            imgJump.raycastTarget = true;
+
+            var jumpComp = btnJumpObj.AddComponent<VirtualJumpButton>();
+            var soJump = new SerializedObject(jumpComp);
+            soJump.FindProperty("buttonImage").objectReferenceValue = imgJump;
+            soJump.FindProperty("normalSprite").objectReferenceValue = spJumpNorm;
+            soJump.FindProperty("pressedSprite").objectReferenceValue = spJumpPres;
+            soJump.FindProperty("pressedScale").floatValue = 0.92f;
+            soJump.FindProperty("inputHandler").objectReferenceValue = inputHandler;
+            soJump.ApplyModifiedProperties();
+
+            // Configurar TouchControls maestro
+            var soTouch = new SerializedObject(touch);
+            soTouch.FindProperty("forceShowInEditor").boolValue = true;
+            soTouch.FindProperty("virtualJoystick").objectReferenceValue = joyComp;
+            soTouch.FindProperty("virtualJumpButton").objectReferenceValue = jumpComp;
+            soTouch.ApplyModifiedProperties();
             touch.SetInputHandler(inputHandler);
 
-            // Botón Izquierda (esquina inferior izquierda)
-            GameObject btnLeft = CrearBotonTactil(touchRoot.transform, "Boton_Izquierda", "Assets/Sprites/UI/Boton_Izquierda.png",
-                new Vector2(140f, 140f), new Vector2(180f, 180f), new Vector2(0f, 0f));
-
-            // Botón Derecha (al lado del botón izquierda)
-            GameObject btnRight = CrearBotonTactil(touchRoot.transform, "Boton_Derecha", "Assets/Sprites/UI/Boton_Derecha.png",
-                new Vector2(340f, 140f), new Vector2(180f, 180f), new Vector2(0f, 0f));
-
-            // Botón Saltar (esquina inferior derecha)
-            GameObject btnJump = CrearBotonTactil(touchRoot.transform, "Boton_Saltar", "Assets/Sprites/UI/Boton_Saltar.png",
-                new Vector2(-160f, 160f), new Vector2(200f, 200f), new Vector2(1f, 0f));
-
-            // EventTriggers para PointerDown / PointerUp
-            AgregarEventTrigger(btnLeft, () => touch.OnLeftDown(), () => touch.OnLeftUp());
-            AgregarEventTrigger(btnRight, () => touch.OnRightDown(), () => touch.OnRightUp());
-            AgregarEventTrigger(btnJump, () => touch.OnJumpDown(), () => touch.OnJumpUp());
-
-            touchRoot.SetActive(false); // TouchControls lo activará automáticamente en móvil
+            touchRoot.SetActive(true);
         }
 
         private static GameObject CrearBotonTactil(Transform parent, string name, string spritePath, Vector2 pos, Vector2 size, Vector2 anchor)

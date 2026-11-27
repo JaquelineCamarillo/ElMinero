@@ -1,37 +1,43 @@
 using UnityEngine;
 using UnityEngine.UI;
-using UnityEngine.EventSystems;
 using ElMinero.Jugador;
 
 namespace ElMinero.UI
 {
     /// <summary>
-    /// Gestiona los botones táctiles en pantalla para dispositivos móviles (o WebGL en móvil).
-    /// Controla izquierda, derecha y salto, comunicándose con PlayerInputHandler.
-    /// Solo se muestra en plataformas móviles o si se activa el forzado en el Editor.
+    /// Gestiona el contenedor maestro de controles táctiles en pantalla para móviles y pruebas en Editor.
+    /// Contiene el joystick virtual para movimiento y el botón táctil de salto con diseño temático de mina.
+    /// Se activa automáticamente en dispositivos móviles o si se activa forceShowInEditor para pruebas en PC.
     /// </summary>
     public class TouchControls : MonoBehaviour
     {
         [Header("Configuración")]
-        [Tooltip("Si es verdadero, fuerza la visibilidad de los controles táctiles en el Editor.")]
-        [SerializeField] private bool forceShowInEditor = false;
+        [Tooltip("Si es verdadero, fuerza la visibilidad de los controles táctiles en el Editor de Unity para pruebas.")]
+        [SerializeField] private bool forceShowInEditor = true;
 
-        [Header("Referencias de Botones")]
-        [SerializeField] private GameObject leftButton;
-        [SerializeField] private GameObject rightButton;
-        [SerializeField] private GameObject jumpButton;
+        [Header("Componentes Virtuales")]
+        [SerializeField] private VirtualJoystick virtualJoystick;
+        [SerializeField] private VirtualJumpButton virtualJumpButton;
 
         private PlayerInputHandler inputHandler;
         private bool movingLeft = false;
         private bool movingRight = false;
 
+        public bool ForceShowInEditor
+        {
+            get => forceShowInEditor;
+            set
+            {
+                forceShowInEditor = value;
+                ActualizarVisibilidad();
+            }
+        }
+
         private void Awake()
         {
-            // Determinar visibilidad según plataforma
-            bool isMobile = Application.isMobilePlatform || (Application.isEditor && forceShowInEditor);
-            gameObject.SetActive(isMobile);
-
+            ActualizarVisibilidad();
             FindInputHandler();
+            VincularComponentes();
         }
 
         private void Start()
@@ -39,7 +45,14 @@ namespace ElMinero.UI
             if (inputHandler == null)
             {
                 FindInputHandler();
+                VincularComponentes();
             }
+        }
+
+        public void ActualizarVisibilidad()
+        {
+            bool visible = Application.isMobilePlatform || (Application.isEditor && forceShowInEditor);
+            gameObject.SetActive(visible);
         }
 
         private void FindInputHandler()
@@ -50,9 +63,27 @@ namespace ElMinero.UI
         public void SetInputHandler(PlayerInputHandler handler)
         {
             inputHandler = handler;
+            VincularComponentes();
         }
 
-        // --- IZQUIERDA ---
+        private void VincularComponentes()
+        {
+            if (virtualJoystick == null)
+                virtualJoystick = GetComponentInChildren<VirtualJoystick>(true);
+
+            if (virtualJumpButton == null)
+                virtualJumpButton = GetComponentInChildren<VirtualJumpButton>(true);
+
+            if (inputHandler != null)
+            {
+                if (virtualJoystick != null) virtualJoystick.SetInputHandler(inputHandler);
+                if (virtualJumpButton != null) virtualJumpButton.SetInputHandler(inputHandler);
+            }
+        }
+
+        // ====================================================================
+        // MÉTODOS LEGACY (compatibilidad)
+        // ====================================================================
         public void OnLeftDown()
         {
             movingLeft = true;
@@ -65,7 +96,6 @@ namespace ElMinero.UI
             UpdateMoveInput();
         }
 
-        // --- DERECHA ---
         public void OnRightDown()
         {
             movingRight = true;
@@ -78,21 +108,14 @@ namespace ElMinero.UI
             UpdateMoveInput();
         }
 
-        // --- SALTO ---
         public void OnJumpDown()
         {
-            if (inputHandler != null)
-            {
-                inputHandler.OnJumpButtonDown();
-            }
+            if (inputHandler != null) inputHandler.OnJumpButtonDown();
         }
 
         public void OnJumpUp()
         {
-            if (inputHandler != null)
-            {
-                inputHandler.OnJumpButtonUp();
-            }
+            if (inputHandler != null) inputHandler.OnJumpButtonUp();
         }
 
         private void UpdateMoveInput()

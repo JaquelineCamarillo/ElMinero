@@ -107,6 +107,19 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
@@ -126,7 +139,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d06320c6171554f41a5d4a69680cb549
+      spriteID: 3764dd84b1bfdf94390d882632bf0d9d
       internalID: 7394439848223957972
       vertices: []
       indices: 
@@ -148,7 +161,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 17c29200b33d27e4f95fba750c3edeeb
+      spriteID: 7cf02e9f99c9a0941bac088ee57af9c1
       internalID: -8423817402011037695
       vertices: []
       indices: 
@@ -170,7 +183,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d7873675825b8fd4cb9516b3742d5203
+      spriteID: 5ee550df2e263234daa07ea1bce46302
       internalID: 5335303814960841459
       vertices: []
       indices: 
@@ -192,7 +205,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a668337dc8b62934d83a18e836d3b5c8
+      spriteID: 059395972166a144d9c838eee67ff779
       internalID: -3609661317878367206
       vertices: []
       indices: 

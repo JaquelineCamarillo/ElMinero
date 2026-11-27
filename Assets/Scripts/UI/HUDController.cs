@@ -67,10 +67,18 @@ namespace ElMinero.UI
         {
             if (mineralPopupPanel != null) mineralPopupPanel.SetActive(false);
 
-            // En móvil se muestran los controles táctiles, en PC se ocultan
+            // En móvil se muestran los controles táctiles; en Editor también para pruebas si está habilitado
             if (touchControlsContainer != null)
             {
-                touchControlsContainer.SetActive(Application.isMobilePlatform);
+                var tc = touchControlsContainer.GetComponent<TouchControls>();
+                if (tc != null)
+                {
+                    tc.ActualizarVisibilidad();
+                }
+                else
+                {
+                    touchControlsContainer.SetActive(Application.isMobilePlatform || Application.isEditor);
+                }
             }
 
             // Inicializar icono de mineral distintivo en gris (0.35f)
