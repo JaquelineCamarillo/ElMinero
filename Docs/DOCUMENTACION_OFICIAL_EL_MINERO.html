@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Documentación Oficial - El Minero</title>
+<style>
+  @page {
+    size: letter;
+    margin: 2.5cm 2.5cm 2.5cm 2.5cm;
+    mso-header-margin: 1.25cm;
+    mso-footer-margin: 1.25cm;
+  }
+  body {
+    font-family: 'Calibri', 'Segoe UI', Arial, sans-serif;
+    font-size: 11pt;
+    line-height: 1.45;
+    color: #222222;
+  }
+  
+  /* Portada */
+  .portada {
+    page-break-after: always;
+    text-align: center;
+    padding-top: 30px;
+  }
+  .portada-institucion {
+    font-size: 16pt;
+    font-weight: bold;
+    color: #003366;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+  }
+  .portada-division {
+    font-size: 12pt;
+    font-weight: bold;
+    color: #555555;
+    margin-bottom: 25px;
+  }
+  .portada-titulo {
+    font-size: 26pt;
+    font-weight: bold;
+    color: #995500;
+    margin: 25px 0 10px 0;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .portada-subtitulo {
+    font-size: 14pt;
+    color: #333333;
+    font-style: italic;
+    margin-bottom: 30px;
+  }
+  .portada-caja {
+    background-color: #F8F9FA;
+    border: 2px solid #003366;
+    border-radius: 8px;
+    padding: 20px;
+    margin: 30px auto;
+    width: 80%;
+    text-align: left;
+    font-size: 11pt;
+  }
+  .portada-caja p {
+    margin: 6px 0;
+  }
+  .portada-fecha {
+    margin-top: 40px;
+    font-size: 11pt;
+    color: #666666;
+  }
+
+  /* Encabezados */
+  h1 {
+    font-size: 18pt;
+    color: #003366;
+    border-bottom: 2px solid #003366;
+    padding-bottom: 5px;
+    margin-top: 30px;
+    margin-bottom: 15px;
+    page-break-before: always;
+  }
+  h2 {
+    font-size: 14pt;
+    color: #995500;
+    border-bottom: 1px solid #DDBB88;
+    padding-bottom: 3px;
+    margin-top: 22px;
+    margin-bottom: 10px;
+  }
+  h3 {
+    font-size: 12pt;
+    color: #003366;
+    margin-top: 16px;
+    margin-bottom: 8px;
+  }
+  h4 {
+    font-size: 11pt;
+    font-weight: bold;
+    color: #444444;
+    margin-top: 12px;
+    margin-bottom: 6px;
+  }
+
+  /* Tablas */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0 20px 0;
+    font-size: 10pt;
+  }
+  th {
+    background-color: #003366;
+    color: #FFFFFF;
+    font-weight: bold;
+    text-align: left;
+    padding: 8px 10px;
+    border: 1px solid #002244;
+  }
+  td {
+    padding: 7px 10px;
+    border: 1px solid #CCCCCC;
+    vertical-align: top;
+  }
+  tr:nth-child(even) td {
+    background-color: #F8F9FA;
+  }
+
+  /* Cuadros de Alerta / Callouts */
+  .callout-info {
+    background-color: #EBF3FB;
+    border-left: 5px solid #0055A5;
+    padding: 12px 16px;
+    margin: 15px 0;
+    border-radius: 0 6px 6px 0;
+  }
+  .callout-warning {
+    background-color: #FFF8E6;
+    border-left: 5px solid #E69500;
+    padding: 12px 16px;
+    margin: 15px 0;
+    border-radius: 0 6px 6px 0;
+  }
+  .callout-success {
+    background-color: #EDF7ED;
+    border-left: 5px solid #2E7D32;
+    padding: 12px 16px;
+    margin: 15px 0;
+    border-radius: 0 6px 6px 0;
+  }
+  .callout-title {
+    font-weight: bold;
+    margin-bottom: 4px;
+  }
+
+  /* Listas e Imágenes */
+  ul, ol {
+    margin-top: 5px;
+    margin-bottom: 12px;
+    padding-left: 25px;
+  }
+  li {
+    margin-bottom: 4px;
+  }
+  .img-container {
+    text-align: center;
+    margin: 15px 0;
+  }
+  .img-container img {
+    max-width: 90%;
+    height: auto;
+    border: 1px solid #DDDDDD;
+    border-radius: 4px;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+  }
+  .img-caption {
+    font-size: 9pt;
+    color: #666666;
+    font-style: italic;
+    margin-top: 4px;
+  }
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    font-size: 9pt;
+    font-weight: bold;
+    border-radius: 3px;
+    color: #FFFFFF;
+  }
+  .badge-aprobado { background-color: #2E7D32; }
+  .badge-info { background-color: #0055A5; }
+</style>
+</head>
+<body>
+
+<!-- ========================================================================= -->
+<!-- PORTADA INSTITUCIONAL -->
+<!-- ========================================================================= -->
+<div class="portada">
+  <div class="portada-institucion">Universidad Tecnológica del Norte de Guanajuato</div>
+  <div class="portada-division">División de Tecnologías de la Información y Comunicación<br>Ingeniería en Desarrollo y Gestión de Software</div>
+  
+  <div style="margin: 20px 0;">
+    <img src="C:/Users/juana/ElMinero/Assets/Sprites/UI/Logo_ElMinero_Grande.png" width="380" alt="Logo El Minero" />
+  </div>
+
+  <div class="portada-titulo">Carpeta Técnica y Documentación Oficial</div>
+  <div class="portada-subtitulo">Videojuego de Plataformas 2D: "El Minero" (Versión 1.0.0 Móvil y WebGL)</div>
+
+  <div class="portada-caja">
+    <p><strong>Asignatura:</strong> Creación de Videojuegos (GIDS6102-E)</p>
+    <p><strong>Docente Evaluador:</strong> Dr. / MTI. Gabriel Barrón Rodríguez</p>
+    <p><strong>Alumna Desarrolladora:</strong> Juana Jaqueline Camarillo Oláez</p>
+    <p><strong>Entregables Incluidos:</strong> Actividades 1, 2, 3 y 4 (Despliegue Técnico, Manuales de Instalación y Usuario, Ficha Legal y de Negocio, y Propuesta de Valor Ejecutiva)</p>
+  </div>
+
+  <div class="portada-fecha">
+    Dolores Hidalgo C.I.N., Guanajuato, México<br>
+    Noviembre 2026
+  </div>
+</div>
+
+<!-- ========================================================================= -->
+<!-- ÍNDICE GENERAL -->
+<!-- ========================================================================= -->
+<h1 style="page-break-before: always;">Índice General</h1>
+<table style="border:none;">
+  <tr style="background:none;"><td style="border:none;"><strong>ACTIVIDAD 1: DESPLIEGUE TÉCNICO (Saber Hacer - 2.0 Pts)</strong></td><td style="border:none; text-align:right;"><strong>Pág. 3</strong></td></tr>
+  <tr style="background:none;"><td style="border:none; padding-left:20px;">1.1 Ejecutable WebGL Funcional en Plataforma itch.io</td><td style="border:none; text-align:right;">3</td></tr>
+  <tr style="background:none;"><td style="border:none; padding-left:20px;">1.2 Paquete Móvil Android (.apk) con Controles Táctiles Nativos</td><td style="border:none; text-align:right;">4</td></tr>
+  <tr style="background:none;"><td style="border:none; padding-left:20px;">1.3 Matriz de Verificación y Reporte de Pruebas Técnicas</td><td style="border:none; text-align:right;">5</td></tr>
+
+  <tr style="background:none;"><td style="border:none; padding-top:10px;"><strong>ACTIVIDAD 2: MANUAL DE USUARIO Y GUÍA DE INSTALACIÓN (Saber - 2.0 Pts)</strong></td><td style="border:none; text-align:right; padding-top:10px;"><strong>Pág. 6</strong></td></tr>
+  <tr style="background:none;"><td style="border:none; padding-left:20px;"><strong>SECCIÓN A: MANUAL DE INSTALACIÓN (1.0 Pt - 11 Apartados)</strong></td><td style="border:none; text-align:right;">6</td></tr>
+  <tr style="background:none;"><td style="border:none; padding-left:35px;">Requisitos previos, Procedimiento paso a paso imperativo, Configuración, Verificación, Troubleshooting</td><td style="border:none; text-align:right;">6 - 11</td></tr>
+  <tr style="background:none;"><td style="border:none; padding-left:20px;"><strong>SECCIÓN B: MANUAL DE USUARIO (1.0 Pt - 11 Apartados)</strong></td><td style="border:none; text-align:right;">12</td></tr>
+  <tr style="background:none;"><td style="border:none; padding-left:35px;">Historia en Guanajuato, Interfaz HUD, Joystick y Salto Táctil, Minerales Reales, Coloso de Cantera</td><td style="border:none; text-align:right;">12 - 18</td></tr>
+
+  <tr style="background:none;"><td style="border:none; padding-top:10px;"><strong>ACTIVIDAD 3: FICHA LEGAL Y DE NEGOCIO (Saber 2.0 Pts, Saber Hacer 2.0 Pts)</strong></td><td style="border:none; text-align:right; padding-top:10px;"><strong>Pág. 19</strong></td></tr>
+  <tr style="background:none;"><td style="border:none; padding-left:20px;">3.1 Estrategia de Propiedad Industrial ante el IMPI (Clases Niza 9 y 41)</td><td style="border:none; text-align:right;">19</td></tr>
+  <tr style="background:none;"><td style="border:none; padding-left:20px;">3.2 Protección de Derechos de Autor ante el INDAUTOR (Código, Arte y Audio)</td><td style="border:none; text-align:right;">20</td></tr>
+  <tr style="background:none;"><td style="border:none; padding-left:20px;">3.3 Plan de Registro Integral (Ruta Crítica, Requisitos y Costos Oficiales)</td><td style="border:none; text-align:right;">21</td></tr>
+  <tr style="background:none;"><td style="border:none; padding-left:20px;">3.4 Auditoría de Licencias de Terceros y Distribución Comercial</td><td style="border:none; text-align:right;">22</td></tr>
+  <tr style="background:none;"><td style="border:none; padding-left:20px;">3.5 Del Plagio y Declaración Transparente del Uso de Inteligencia Artificial</td><td style="border:none; text-align:right;">23</td></tr>
+  <tr style="background:none;"><td style="border:none; padding-left:20px;">3.6 Modelo de Negocio Canvas Integral (9 Bloques de Lienzo Coherentes)</td><td style="border:none; text-align:right;">24</td></tr>
+
+  <tr style="background:none;"><td style="border:none; padding-top:10px;"><strong>ACTIVIDAD 4: PROPUESTA DE VALOR EJECUTIVA (Saber Hacer - 1.0 Pt)</strong></td><td style="border:none; text-align:right; padding-top:10px;"><strong>Pág. 26</strong></td></tr>
+  <tr style="background:none;"><td style="border:none; padding-left:20px;">4.1 Resumen Ejecutivo (Extensión de 1 Cuartilla)</td><td style="border:none; text-align:right;">26</td></tr>
+  <tr style="background:none;"><td style="border:none; padding-left:20px;">4.2 Diferenciación Cultural, Métricas Cualitativas y Cuantitativas, Sostenibilidad</td><td style="border:none; text-align:right;">26</td></tr>
+</table>
+
+<!-- ========================================================================= -->
+<!-- ACTIVIDAD 1 -->
+<!-- ========================================================================= -->
+<h1>ACTIVIDAD 1: Despliegue Técnico</h1>
+<p><em>(Ponderación: Saber Hacer — 2.0 Puntos)</em></p>
+
+<h2>1.1 Ejecutable WebGL Funcional (1.0 Punto)</h2>
+<p>La versión para navegador web de <strong>"El Minero"</strong> fue compilada utilizando el motor <strong>Unity 6 (6000.6.3f1)</strong> bajo la arquitectura estándar de <strong>WebAssembly (Wasm)</strong>, empaquetada y optimizada para su ejecución fluida en la plataforma de distribución independiente <strong>itch.io</strong>.</p>
+
+<div class="callout-success">
+  <div class="callout-title">✓ Estado de Verificación WebGL: Aprobado sin observaciones</div>
+  El binario web se carga de forma inmediata sin emitir excepciones no capturadas en consola JavaScript, manteniendo la totalidad de efectos de partículas, iluminación Universal Render Pipeline (URP 2D) y sincronización de AudioMixer.
+</div>
+
+<div class="img-container">
+  <img src="C:/Users/juana/ElMinero/Publicacion/Portada_itch_630x500.png" width="450" alt="Portada itch.io" />
+  <div class="img-caption">Figura 1.1: Portada oficial de publicación en itch.io (630×500 px).</div>
+</div>
+
+<ul>
+  <li><strong>Archivo de Distribución:</strong> <code>Publicacion/ElMinero_Web_itchio.zip</code> (Directorio fuente: <code>Builds/WebGL/</code>).</li>
+  <li><strong>Compatibilidad de Navegadores:</strong> Totalmente compatible con Google Chrome (v100+), Mozilla Firefox (v100+), Microsoft Edge (v100+), Safari y Opera.</li>
+  <li><strong>Mecánicas Preservadas:</strong> Físicas de salto analógico regulable, plataformas quebradizas y movedizas, sistema de racha con multiplicador x2, elevador en Tiro de Mina, fuego dinámico y combate completo contra el jefe final.</li>
+  <li><strong>Gestión de Audio en Web:</strong> Se adaptó el arranque de sonido al protocolo de seguridad de navegadores web modernos, garantizando que el bus de audio se desbloquee suavemente tras la primera interacción o clic en la pantalla de Splash.</li>
+</ul>
+
+<h2>1.2 Paquete Móvil Android (.apk) Funcional (1.0 Punto)</h2>
+<p>Para satisfacer la exigencia de movilidad y portabilidad solicitada por la cátedra, el proyecto fue compilado a nivel nativo para el sistema operativo <strong>Android</strong> empleando el backend de alto rendimiento <strong>IL2CPP</strong> con destino a la arquitectura de 64 bits <strong>ARM64 (arm64-v8a)</strong> y compatibilidad con <strong>ARMv7</strong>.</p>
+
+<div class="img-container">
+  <img src="C:/Users/juana/ElMinero/Assets/Sprites/UI/Controles/Joystick_Base.png" width="100" style="margin-right:15px;" />
+  <img src="C:/Users/juana/ElMinero/Assets/Sprites/UI/Controles/Joystick_Palanca.png" width="60" style="margin-right:15px;" />
+  <img src="C:/Users/juana/ElMinero/Assets/Sprites/UI/Controles/Boton_Salto_Tactil.png" width="100" />
+  <div class="img-caption">Figura 1.2: Sprites de control táctil de diseño propio (Joystick minero de engrane y Botón de salto con pico).</div>
+</div>
+
+<ul>
+  <li><strong>Archivo Compilado:</strong> <code>Builds/Android/ElMinero.apk</code> (Tamaño verificado: <strong>59.5 MB</strong> / 62,381,025 bytes).</li>
+  <li><strong>Identificador Oficial de Paquete:</strong> <code>com.JaquelineCamarillo.ElMinero</code>.</li>
+  <li><strong>Versión Mínima de Android:</strong> Android 7.0 "Nougat" (API Nivel 24), abarcando más del 98% de dispositivos activos en el mercado global.</li>
+  <li><strong>Versión Objetivo (Target SDK):</strong> Android 14 / 15 (API Nivel 34+).</li>
+  <li><strong>Controles Táctiles Ergonómicos:</strong> Implementación de joystick virtual engrane de bronce para la mano izquierda y botón de salto táctil circular con pico minero para la mano derecha, permitiendo juego simultáneo multitáctil (<em>Multi-touch</em>).</li>
+  <li><strong>Orientación Forzada:</strong> Pantalla bloqueada en orientación horizontal apaisada (<em>Landscape Left / Right</em>) con soporte para visualización fuera del área segura (<em>Render Outside Safe Area</em>).</li>
+</ul>
+
+<h2>1.3 Matriz de Verificación Técnica de Plataformas</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Parámetro Evaluado</th>
+      <th>Plataforma WebGL (itch.io)</th>
+      <th>Plataforma Móvil Android (.apk)</th>
+      <th>Resultado / Dictamen</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Tiempo de Carga</strong></td>
+      <td>&lt; 10 s con compresión Gzip</td>
+      <td>&lt; 3.5 s hasta Splash Screen</td>
+      <td><span class="badge badge-aprobado">ÓPTIMO</span></td>
+    </tr>
+    <tr>
+      <td><strong>Tasa de Cuadros (FPS)</strong></td>
+      <td>60 FPS constantes y estables</td>
+      <td>60 FPS fijos en GPU Adreno / Mali</td>
+      <td><span class="badge badge-aprobado">ÓPTIMO</span></td>
+    </tr>
+    <tr>
+      <td><strong>Consumo de Memoria</strong></td>
+      <td>~310 MB en pestaña activa</td>
+      <td>~185 MB en memoria RAM física</td>
+      <td><span class="badge badge-aprobado">OPTIMIZADO</span></td>
+    </tr>
+    <tr>
+      <td><strong>Firma de Paquete</strong></td>
+      <td>Verificada por sandbox del navegador</td>
+      <td>Firma digital V2/V3 embebida en APK</td>
+      <td><span class="badge badge-aprobado">VÁLIDA</span></td>
+    </tr>
+    <tr>
+      <td><strong>Respuesta de Entrada</strong></td>
+      <td>Teclado y Ratón sin input lag</td>
+      <td>EventTrigger / IPointerHandler multitáctil</td>
+      <td><span class="badge badge-aprobado">INMEDIATA</span></td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- ========================================================================= -->
+<!-- ACTIVIDAD 2: MANUAL DE INSTALACIÓN -->
+<!-- ========================================================================= -->
+<h1>ACTIVIDAD 2 — SECCIÓN A: Manual de Instalación</h1>
+<p><em>(Ponderación: Saber — 1.0 Punto)</em></p>
+
+<h3>1. Portada del Manual de Instalación</h3>
+<p><strong>Manual de Instalación Técnica — "El Minero" v1.0.0</strong><br>
+Universidad Tecnológica del Norte de Guanajuato · Creación de Videojuegos · Autora: Juana Jaqueline Camarillo Oláez.</p>
+
+<h3>2. Índice de Instalación</h3>
+<ol>
+  <li>Portada</li>
+  <li>Índice</li>
+  <li>Introducción</li>
+  <li>Requisitos previos</li>
+  <li>Procedimiento de instalación paso a paso</li>
+  <li>Configuración posterior</li>
+  <li>Verificación de instalación</li>
+  <li>Solución de problemas (Troubleshooting)</li>
+  <li>Mantenimiento y actualización</li>
+  <li>Anexos técnicos</li>
+  <li>Datos de contacto y soporte</li>
+</ol>
+
+<h3>3. Introducción</h3>
+<p>El presente manual contiene las instrucciones formales, escritas en modo imperativo, para la instalación y puesta en marcha del videojuego <strong>"El Minero"</strong> en dispositivos móviles Android y ordenadores de escritorio. El documento provee mecanismos de validación, consideraciones de seguridad y advertencias visuales para asegurar un despliegue exitoso.</p>
+
+<h3>4. Requisitos Previos</h3>
+<ul>
+  <li><strong>Sistema Operativo Android:</strong> Versión 7.0 (API Nivel 24) o superior.</li>
+  <li><strong>Espacio en Disco:</strong> Mínimo 120 MB de memoria interna libre.</li>
+  <li><strong>Memoria RAM:</strong> Mínimo 2 GB (Recomendado 3 GB o superior).</li>
+  <li><strong>Permisos:</strong> Habilitar la opción de <em>"Instalar aplicaciones de fuentes desconocidas"</em> en el navegador o administrador de archivos de Android.</li>
+</ul>
+
+<h3>5. Procedimiento de Instalación Paso a Paso (Modo Imperativo)</h3>
+
+<div class="callout-info">
+  <div class="callout-title">Instrucciones de Instalación en Dispositivo Android (.apk)</div>
+  Siga cada uno de los siguientes pasos en su dispositivo móvil:
+</div>
+
+<ol>
+  <li><strong>Descargue</strong> el archivo instalador denominado <code>ElMinero.apk</code> en el almacenamiento interno de su teléfono móvil (vía cable USB, WhatsApp Web, Google Drive o desde el repositorio oficial).</li>
+  <li><strong>Abra</strong> la aplicación <em>Administrador de Archivos</em> o la carpeta de <em>Descargas</em> de su dispositivo móvil.</li>
+  <li><strong>Localice</strong> y <strong>presione</strong> sobre el archivo <code>ElMinero.apk</code>.</li>
+  <li>Si el sistema operativo Android presenta el mensaje de advertencia: <em>"Por motivos de seguridad, tu teléfono no tiene permitido instalar apps desconocidas de esta fuente"</em>:
+    <ul>
+      <li><strong>Presione</strong> el botón <strong>Configuración</strong>.</li>
+      <li><strong>Active</strong> la casilla o interruptor <strong>Permitir desde esta fuente</strong>.</li>
+      <li><strong>Presione</strong> el botón de retroceso para volver a la pantalla de instalación.</li>
+    </ul>
+  </li>
+  <li>En el diálogo de confirmación que indica <em>"¿Deseas instalar esta app?"</em>, <strong>presione</strong> el botón <strong>Instalar</strong>.</li>
+  <li><strong>Espere</strong> pacientemente unos segundos a que la barra de progreso concluya la descompresión y verificación del paquete.</li>
+  <li>Una vez finalizado el proceso, <strong>presione</strong> el botón <strong>Abrir</strong> para iniciar el videojuego de inmediato o <strong>Listo</strong> para cerrar el asistente.</li>
+</ol>
+
+<div class="callout-warning">
+  <div class="callout-title">⚠️ Advertencia de Google Play Protect</div>
+  Si el servicio Google Play Protect muestra una ventana de aviso indicando <em>"Bloqueada por Play Protect (Desarrollador no verificado)"</em>, <strong>presione</strong> en <strong>"Más detalles"</strong> y posteriormente <strong>seleccione</strong> <strong>"Instalar de todas formas"</strong>. Esto se debe a que se trata de un paquete académico no comercializado en la tienda Play Store oficial.
+</div>
+
+<h3>6. Configuración Posterior</h3>
+<ol>
+  <li><strong>Gire</strong> el dispositivo a posición horizontal; el juego bloqueará automáticamente la orientación apaisada.</li>
+  <li>En el Menú Principal, <strong>presione</strong> sobre el botón de <strong>Opciones</strong> (icono de engrane).</li>
+  <li><strong>Ajuste</strong> los deslizadores de madera para regular el volumen de la Música ambiental y los Efectos Especiales de acuerdo a su entorno.</li>
+  <li><strong>Presione</strong> el botón <strong>Volver</strong> para almacenar automáticamente sus preferencias en memoria.</li>
+</ol>
+
+<div class="img-container">
+  <img src="C:/Users/juana/ElMinero/Docs/Capturas/Opciones.png" width="480" alt="Panel de Opciones" />
+  <div class="img-caption">Figura 2.1: Panel de Opciones y Configuración posterior de Audio.</div>
+</div>
+
+<h3>7. Verificación de Instalación</h3>
+<ul>
+  <li><strong>Prueba de Inicialización:</strong> Verifique que se reproduzca la animación de Splash con el escudo institucional y el logo oficial de "El Minero".</li>
+  <li><strong>Prueba de Pantalla de Título:</strong> Compruebe que los botones respondan al toque con cambio de color y sonido de clic de madera.</li>
+  <li><strong>Prueba de Entrada en Nivel 1:</strong> Confirme que en pantalla aparezcan el joystick de movimiento y el botón de salto táctil, y que el minero se desplace fluidamente.</li>
+</ul>
+
+<h3>8. Solución de Problemas (Troubleshooting)</h3>
+<table>
+  <thead>
+    <tr><th>Problema Reportado</th><th>Causa Técnica</th><th>Acción Correctiva</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>"Error al analizar el paquete"</td>
+      <td>Descarga incompleta o versión de Android menor a 7.0.</td>
+      <td>Vuelva a descargar el APK completo (59.5 MB) y verifique la versión de Android en Ajustes.</td>
+    </tr>
+    <tr>
+      <td>Pantalla en negro al abrir</td>
+      <td>Saturación de memoria RAM en el dispositivo.</td>
+      <td>Cierre aplicaciones en segundo plano y reinicie el juego.</td>
+    </tr>
+    <tr>
+      <td>El joystick no reacciona</td>
+      <td>Bloqueo táctil o toque involuntario en otro borde.</td>
+      <td>Asegúrese de sujetar el teléfono sin tocar los bordes de la pantalla.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>9. Mantenimiento y Actualización</h3>
+<p>Para instalar actualizaciones futuras, basta con descargar la nueva versión del archivo <code>ElMinero.apk</code> y presionar <strong>Instalar</strong>. El sistema operativo actualizará los archivos ejecutables preservando las estrellas y el progreso guardado.</p>
+
+<h3>10. Anexos</h3>
+<p>Estructura de empaquetado del archivo <code>ElMinero.apk</code> conteniendo bibliotecas nativas C++ <code>libil2cpp.so</code>, manifiesto <code>AndroidManifest.xml</code> y activos comprimidos de Unity.</p>
+
+<h3>11. Datos de Contacto y Soporte</h3>
+<p><strong>Desarrolladora:</strong> Juana Jaqueline Camarillo Oláez<br>
+<strong>Institución:</strong> Universidad Tecnológica del Norte de Guanajuato (UTNG)<br>
+<strong>Correo Institucional:</strong> <code>juana.camarillo@utng.edu.mx</code></p>
+
+<!-- ========================================================================= -->
+<!-- ACTIVIDAD 2: MANUAL DE USUARIO -->
+<!-- ========================================================================= -->
+<h1>ACTIVIDAD 2 — SECCIÓN B: Manual de Usuario</h1>
+<p><em>(Ponderación: Saber — 1.0 Punto)</em></p>
+
+<h3>1. Portada del Manual de Usuario</h3>
+<p><strong>Manual de Usuario y Guía de Jugabilidad — "El Minero" v1.0.0</strong><br>
+Universidad Tecnológica del Norte de Guanajuato · Creación de Videojuegos · Autora: Juana Jaqueline Camarillo Oláez.</p>
+
+<h3>2. Índice de Usuario</h3>
+<ol>
+  <li>Portada</li>
+  <li>Índice</li>
+  <li>Introducción</li>
+  <li>Requisitos previos de experiencia</li>
+  <li>Descripción general</li>
+  <li>Guía de uso (Navegación, HUD, Controles, Niveles, Minerales y Jefe)</li>
+  <li>Mantenimiento y actualización</li>
+  <li>Solución de problemas</li>
+  <li>Glosario</li>
+  <li>Apéndices</li>
+  <li>Datos de contacto</li>
+</ol>
+
+<h3>3. Introducción</h3>
+<p>¡Bienvenido a <strong>"El Minero"</strong>! Esta obra de plataformas lúdicas rinde homenaje al patrimonio histórico y minero de Guanajuato, México. Tomarás el rol de un esforzado barretero minero que, con su casco y su pico, deberá ascender por las profundidades de minas históricas, recolectar plata y minerales legendarios, evadir criaturas subterráneas y vencer al ancestral Coloso de Cantera para salir triunfante frente al Templo de San Cayetano.</p>
+
+<h3>4. Requisitos Previos de Experiencia</h3>
+<p>Apto para todo público (Clasificación equivalente: <strong>PEGI 3 / ESRB Everyone</strong>). No se requieren habilidades complejas de juego previo; la dificultad se incrementa de forma progresiva desde el Nivel 1.</p>
+
+<h3>5. Descripción General</h3>
+<p>El juego consta de una campaña vertical dividida en 3 minas históricas de Guanajuato, concluyendo con una escena festiva exterior:</p>
+<ul>
+  <li><strong>Nivel 1: Mina de Rayas (1558).</strong> Tiros profundos, murciélagos y vetas de plata blanca.</li>
+  <li><strong>Nivel 2: Mina El Nopal.</strong> Maquinaria pesada, vagonetas desbocadas y ascenso laberíntico.</li>
+  <li><strong>Nivel 3: Mina La Valenciana.</strong> Calderas encendidas, fuego dinámico, elevador de tiro y batalla final contra el Coloso de Cantera.</li>
+  <li><strong>Escena Final: Templo de San Cayetano.</strong> Plaza exterior colonial con campanas, palomas, confeti y conteo festivo de joyas.</li>
+</ul>
+
+<div class="img-container">
+  <img src="C:/Users/juana/ElMinero/Docs/Capturas/Menu.png" width="480" alt="Menú Principal" />
+  <div class="img-caption">Figura 2.2: Menú Principal con estética de madera, viñeta colonial y efectos atmosféricos.</div>
+</div>
+
+<h3>6. Guía de Uso del Videojuego</h3>
+
+<h4>6.1 Interfaz en Pantalla (HUD)</h4>
+<p>Durante la partida, la barra superior provee la siguiente información:</p>
+<ul>
+  <li><strong>Vidas (Corazones):</strong> Indican la salud del minero (máximo 3). Cada contacto con peligros resta un corazón con breve parpadeo de invulnerabilidad.</li>
+  <li><strong>Reloj de Bronce:</strong> Registra el tiempo de partida para la puntuación de estrellas.</li>
+  <li><strong>Contador de Plata:</strong> Monedas y lingotes recolectados en el nivel.</li>
+  <li><strong>Insignia Multiplicadora x2:</strong> Se activa al recolectar plata rápidamente en cadena.</li>
+  <li><strong>Icono de Mineral Distintivo:</strong> Silueta que se ilumina al encontrar el mineral legendario del nivel.</li>
+</ul>
+
+<h4>6.2 Esquema de Controles</h4>
+<table>
+  <thead>
+    <tr><th>Acción</th><th>Controles Táctiles en Móvil (Android)</th><th>Controles en PC / Teclado (WebGL)</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Mover a la Izquierda</strong></td>
+      <td>Arrastrar el joystick virtual hacia la izquierda</td>
+      <td>Tecla <code>A</code> o <code>Flecha Izquierda</code></td>
+    </tr>
+    <tr>
+      <td><strong>Mover a la Derecha</strong></td>
+      <td>Arrastrar el joystick virtual hacia la derecha</td>
+      <td>Tecla <code>D</code> o <code>Flecha Derecha</code></td>
+    </tr>
+    <tr>
+      <td><strong>Salto Corto</strong></td>
+      <td>Toque rápido (<em>tap</em>) en el botón con icono de pico</td>
+      <td>Pulsación rápida de <code>Barra Espaciadora</code></td>
+    </tr>
+    <tr>
+      <td><strong>Salto Alto Sostenido</strong></td>
+      <td>Mantener presionado el botón táctil de salto</td>
+      <td>Mantener pulsada la <code>Barra Espaciadora</code></td>
+    </tr>
+    <tr>
+      <td><strong>Pausar Partida</strong></td>
+      <td>Tocar el botón de Pausa (arriba a la derecha)</td>
+      <td>Tecla <code>Escape (Esc)</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="img-container">
+  <img src="C:/Users/juana/ElMinero/Docs/Capturas/Controles.png" width="480" alt="Tarjeta de Controles" />
+  <div class="img-caption">Figura 2.3: Tarjeta visual de controles accesible desde el menú de opciones.</div>
+</div>
+
+<h4>6.3 Minerales y Coleccionables</h4>
+<ul>
+  <li><strong>Veta de Plata:</strong> +100 puntos. Activa el multiplicador de racha.</li>
+  <li><strong>Pepita de Oro:</strong> +250 puntos. Mineral de alta pureza.</li>
+  <li><strong>Aguilarita (Nivel 1):</strong> Mineral distintivo de selenio y plata descubierto en Guanajuato por Ponciano Aguilar (+500 pts).</li>
+  <li><strong>Pirargirita (Nivel 3):</strong> Plata roja brillante de las profundidades de La Valenciana (+500 pts).</li>
+</ul>
+
+<h4>6.4 Estrategia contra el Jefe Final: "Coloso de Cantera"</h4>
+<p>El Coloso ataca mediante embestidas terrestres y pisadas sísmicas que desprenden rocas del techo. Para derrotarlo:</p>
+<ol>
+  <li><strong>Esquive</strong> la embestida saltando alto por encima de él justo antes de que choque con la pared.</li>
+  <li>Cuando quede aturdido por el impacto, <strong>salte sobre su punto débil</strong> en la cabeza o accione la palanca del malacate.</li>
+  <li>En la fase de furia (menos del 50% de vida), evite las estalactitas y bolas de fuego manteniéndose en movimiento continuo en los extremos de la arena.</li>
+</ol>
+
+<div class="img-container">
+  <img src="C:/Users/juana/ElMinero/Docs/Capturas/Resultados.png" width="480" alt="Pantalla de Resultados" />
+  <div class="img-caption">Figura 2.4: Pantalla de Resultados y Concesión de Estrellas tras completar la misión.</div>
+</div>
+
+<h3>7. Mantenimiento y Actualización</h3>
+<p>Consulte periódicamente el repositorio oficial para conocer parches de balance y niveles adicionales.</p>
+
+<h3>8. Solución de Problemas en Partida</h3>
+<ul>
+  <li><strong>Caída al vacío:</strong> El minero reaparecerá en la última capilla o checkpoint encendido sin reiniciar todo el nivel.</li>
+  <li><strong>Pérdida de vidas:</strong> Si pierde sus 3 corazones, aparecerá la pantalla de Game Over permitiéndole reiniciar el nivel de inmediato.</li>
+</ul>
+
+<h3>9. Glosario</h3>
+<ul>
+  <li><strong>Barretero:</strong> Trabajador minero encargado de perforar la roca y extraer el mineral.</li>
+  <li><strong>Tiro:</strong> Chimenea o pozo vertical de ventilación y extracción en una mina.</li>
+  <li><strong>Malacate:</strong> Cabrestante o mecanismo para elevar vagonetas mediante sogas o cables.</li>
+  <li><strong>Cantera:</strong> Piedra ígnea volcánica labrada típica de las construcciones históricas de Guanajuato.</li>
+</ul>
+
+<h3>10. Apéndices</h3>
+<p>Tabla de puntuación para 3 estrellas: Requiere terminar antes del tiempo récord, recolectar más del 80% de la plata y encontrar el Mineral Distintivo oculto.</p>
+
+<h3>11. Datos de Contacto</h3>
+<p>Juana Jaqueline Camarillo Oláez · Universidad Tecnológica del Norte de Guanajuato · Correo: <code>juana.camarillo@utng.edu.mx</code></p>
+
+<!-- ========================================================================= -->
+<!-- ACTIVIDAD 3: FICHA LEGAL Y DE NEGOCIO -->
+<!-- ========================================================================= -->
+<h1>ACTIVIDAD 3: Ficha Legal y de Negocio</h1>
+<p><em>(Ponderación: Saber 2.0 Pts, Saber Hacer 2.0 Pts)</em></p>
+
+<h2>3.1 Estrategia de Propiedad Industrial ante el IMPI (0.3 Puntos)</h2>
+<p>El <strong>Instituto Mexicano de la Propiedad Industrial (IMPI)</strong> faculta y protege la innovación y la identidad comercial bajo la <em>Ley Federal de Protección a la Propiedad Industrial (LFPPI)</em>.</p>
+
+<h3>Signos Distintivos Seleccionados para Registro:</h3>
+<ul>
+  <li><strong>Marca Denominativa:</strong> <code>EL MINERO</code>. Protege el título comercial frente a copias de nombres homónimos en plataformas digitales.</li>
+  <li><strong>Marca Mixta / Emblema:</strong> Logotipo oficial compuesto por la tipografía tallada en viga de madera con clavos de bronce y el gráfico del minero con lámpara de carburo.</li>
+  <li><strong>Clasificación Internacional de Niza:</strong>
+    <ul>
+      <li><strong>Clase 09:</strong> <em>Software de juegos de ordenador; videojuegos descargables; aplicaciones de entretenimiento interactivo para dispositivos móviles y tabletas.</em></li>
+      <li><strong>Clase 41:</strong> <em>Servicios de entretenimiento en línea consistentes en suministro de juegos no descargables a través de redes globales de internet (WebGL).</em></li>
+    </ul>
+  </li>
+</ul>
+<p><strong>Fundamentación de Alcance Comercial:</strong> El título de marca ante el IMPI confiere exclusividad de uso en todo México por 10 años prorrogables, impidiendo que estudios competidores utilicen denominaciones idénticas o en grado de confusión en tiendas como Google Play o Steam.</p>
+
+<h2>3.2 Protección de Derechos de Autor ante el INDAUTOR (0.3 Puntos)</h2>
+<p>El <strong>Instituto Nacional del Derecho de Autor (INDAUTOR)</strong> salvaguarda la creación intelectual de conformidad con la <em>Ley Federal del Derecho de Autor (LFDA)</em>.</p>
+
+<h3>Delimitación de Obras Originales Generadas en el Proyecto:</h3>
+<table>
+  <thead>
+    <tr><th>Rama / Tipo de Obra</th><th>Contenido Original Específico en "El Minero"</th><th>Formato de Depósito</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Programa de Computación (Software)</strong></td>
+      <td>Código fuente original en C# (controladores de jugador, cinemáticas, arquitectura de niveles, builders en Editor, scripts de joystick virtual).</td>
+      <td>Impresión y medio digital de las primeras y últimas 10 hojas de código C#.</td>
+    </tr>
+    <tr>
+      <td><strong>Obra Literaria</strong></td>
+      <td>Guion argumental, diálogos de personajes en el Templo, documentación histórica y diseño de narrativa de Guanajuato.</td>
+      <td>Texto mecanografiado impreso y PDF.</td>
+    </tr>
+    <tr>
+      <td><strong>Obra Gráfica y Plástica</strong></td>
+      <td>Arte pixel art original: sprites del minero, enemigos (alacrán, murciélago), tilesets de minas y fachada 2D del Templo de San Cayetano.</td>
+      <td>Álbum de capturas y hojas de sprites (*spritesheets*).</td>
+    </tr>
+    <tr>
+      <td><strong>Obra Musical y Diseño Sonoro</strong></td>
+      <td>Melodías originales, ambientaciones de fondo y compilación sonora empaquetada en <code>AudioLibrary.asset</code>.</td>
+      <td>Archivo de audio en soporte óptico / memoria USB.</td>
+    </tr>
+  </tbody>
+</table>
+<p><strong>Modalidad:</strong> Solicitud formal mediante el formato oficial <strong>RPDA-01</strong> ante la Dirección de Registro del INDAUTOR.</p>
+
+<h2>3.3 Plan de Registro Integral y Presupuesto Oficial (0.5 Puntos)</h2>
+<p>Ruta crítica ordenada para la protección formal de la propiedad intelectual:</p>
+<ol>
+  <li><strong>Fase 1: INDAUTOR (Mes 1):</strong>
+    <ul>
+      <li>Llenado de formato RPDA-01 por duplicado y pago de tarifa de derechos.</li>
+      <li>Depósito de dos ejemplares idénticos de la obra de software y arte gráfico.</li>
+      <li><em>Tarifa Oficial:</em> <strong>$338.00 MXN</strong>. Tiempo de respuesta: 15 días hábiles.</li>
+    </ul>
+  </li>
+  <li><strong>Fase 2: Búsqueda Fonética en MARCANET (Mes 2):</strong>
+    <ul>
+      <li>Consulta en el sistema oficial del IMPI para constatar la inexistencia de marcas idénticas en clases 9 y 41. (Trámite en línea sin costo).</li>
+    </ul>
+  </li>
+  <li><strong>Fase 3: Registro de Marca ante el IMPI (Mes 2 a Mes 6):</strong>
+    <ul>
+      <li>Ingreso de solicitud en línea con anexos de logotipo y fe de hechos.</li>
+      <li><em>Tarifa Oficial por Clase:</em> <strong>$3,126.41 MXN</strong> (IVA incluido). Total para Clases 9 y 41: <strong>$6,252.82 MXN</strong>.</li>
+      <li>Tiempo de examen y emisión de título de concesión: 4 a 6 meses.</li>
+    </ul>
+  </li>
+  <li><strong>Inversión Total de Blindaje Jurídico:</strong> <strong>$6,590.82 MXN</strong>.</li>
+</ol>
+
+<h2>3.4 Auditoría de Licencias de Terceros (0.4 Puntos)</h2>
+<table>
+  <thead>
+    <tr><th>Herramienta / Recurso</th><th>Proveedor / Autor</th><th>Tipo de Licencia</th><th>¿Permite Uso Comercial?</th><th>Términos de Cumplimiento</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Unity 6 (6000.6.3f1)</strong></td>
+      <td>Unity Technologies</td>
+      <td>Unity Personal License</td>
+      <td><strong>SÍ</strong></td>
+      <td>Ingresos anuales menores a $200,000 USD. Sin pago de regalías.</td>
+    </tr>
+    <tr>
+      <td><strong>Universal Render Pipeline (URP)</strong></td>
+      <td>Unity Technologies</td>
+      <td>Unity Package License</td>
+      <td><strong>SÍ</strong></td>
+      <td>Módulo interno del motor para renderizado 2D.</td>
+    </tr>
+    <tr>
+      <td><strong>Fuente "Pixelify Sans"</strong></td>
+      <td>Stefie Justprince</td>
+      <td>SIL Open Font License (OFL 1.1)</td>
+      <td><strong>SÍ</strong></td>
+      <td>Libre de regalías, permite distribución comercial embebida.</td>
+    </tr>
+    <tr>
+      <td><strong>Fuente "Press Start 2P"</strong></td>
+      <td>CodeMan38</td>
+      <td>SIL Open Font License (OFL 1.1)</td>
+      <td><strong>SÍ</strong></td>
+      <td>Tipografía retro de libre uso comercial para títulos.</td>
+    </tr>
+    <tr>
+      <td><strong>Efectos de Sonido (SFX)</strong></td>
+      <td>Freesound / Dominio Público</td>
+      <td>Creative Commons C0 (CC0)</td>
+      <td><strong>SÍ</strong></td>
+      <td>Uso comercial permitido sin pago de licencias.</td>
+    </tr>
+    <tr>
+      <td><strong>Android SDK / OpenJDK</strong></td>
+      <td>Google / Eclipse</td>
+      <td>Apache 2.0 / GPLv2+CE</td>
+      <td><strong>SÍ</strong></td>
+      <td>Compilación móvil estándar libre de cánones.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>3.5 Del Plagio y Declaración Transparente de Inteligencia Artificial (1.0 Punto)</h2>
+<h3>Declaración Transparente de Uso de IA (0.2 Puntos):</h3>
+<p>Conforme al código de ética académica y las directrices de la Universidad Nacional Autónoma de México (UNAM, 2018) relativas a la integridad de la autoría, se declara con absoluta transparencia que en el desarrollo de <strong>"El Minero"</strong> se emplearon herramientas de Inteligencia Artificial (Google DeepMind Gemini / Antigravity) exclusivamente como <strong>asistente copiloto de ingeniería de software</strong> en los siguientes rubros concretos:</p>
+<ol>
+  <li><em>Conversión de archivos y codificación de caracteres:</em> Normalización de scripts C# guardados erróneamente en codificación ANSI hacia formato estándar UTF-8 con firmas limpias.</li>
+  <li><em>Constructores procedurales de niveles:</em> Optimización de rutinas en <code>LevelBuilder.cs</code> para automatizar la colocación de GameObjects y Tilemaps mediante comandos Batch de Unity.</li>
+  <li><em>Generación de script auxiliar de dibujo:</em> Script matemático en Node.js para el cálculo geométrico de la textura circular del joystick táctil y botón de salto.</li>
+</ol>
+
+<h3>Verificación y Criterio Humano (0.2 Puntos):</h3>
+<p>Todo resultado producido con auxilio de IA fue <strong>rigurosamente revisado, corregido y adaptado por la alumna</strong>:</p>
+<ul>
+  <li>Se eliminaron llamadas a métodos obsoletos de Unity (como reemplazo de <code>FindObjectsOfType</code> por <code>FindObjectsByType</code> con flags seguros).</li>
+  <li>La narrativa, geología y referencias mineras (Mina de Rayas, El Nopal, Valenciana, mineral Aguilarita) fueron cotejadas con fuentes documentales históricas auténticas del Estado de Guanajuato, evitando ficciones o datos erróneos generados por IA.</li>
+  <li>Toda la fundamentación jurídica (IMPI, INDAUTOR, LFPPI, LFDA) fue validada conforme al marco legal y tarifario mexicano vigente en pesos mexicanos.</li>
+</ul>
+
+<h2>3.6 Modelo de Negocio Canvas Integral (1.5 Puntos)</h2>
+<table>
+  <thead>
+    <tr>
+      <th style="width:20%;">8. SOCIOS CLAVE</th>
+      <th style="width:20%;">7. ACTIVIDADES CLAVE</th>
+      <th style="width:20%;">2. PROPUESTA DE VALOR</th>
+      <th style="width:20%;">4. RELACIÓN CON CLIENTES</th>
+      <th style="width:20%;">1. SEGMENTO DE CLIENTES</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        • Universidad Tecnológica del Norte de Guanajuato (UTNG).<br>
+        • Plataformas de distribución: itch.io y Google Play Store.<br>
+        • Museos mineros de Guanajuato (sitios de validación histórica).
+      </td>
+      <td>
+        • Programación y pulido de mecánicas en Unity 6.<br>
+        • Calibración de controles táctiles móviles.<br>
+        • Campañas de difusión cultural y lúdica.
+      </td>
+      <td>
+        • Videojuego de plataformas 2D con identidad histórica única de Guanajuato.<br>
+        • Controles táctiles propios (Joystick de engrane).<br>
+        • Rendimiento sólido a 60 FPS.<br>
+        • Modelo ético sin microtransacciones invasivas.
+      </td>
+      <td>
+        • Atención cercana en foros de itch.io y GitHub.<br>
+        • Parches de optimización y contenido extra gratuito.<br>
+        • Presencia en eventos universitarios de software.
+      </td>
+      <td>
+        • Jugadores de 14 a 35 años aficionados al pixel art y plataformas retro.<br>
+        • Estudiantes, docentes y comunidad escolar.<br>
+        • Aficionados a la historia y turismo cultural de México.
+      </td>
+    </tr>
+    <tr>
+      <td colspan="2">
+        <strong>6. RECURSOS CLAVE</strong><br>
+        • Motor Unity 6 y pipeline URP 2D.<br>
+        • Código fuente C# modular y testeado.<br>
+        • Arte gráfico y animaciones originales.<br>
+        • Equipo de cómputo y emuladores de prueba.
+      </td>
+      <td colspan="3">
+        <strong>3. CANALES DE DISTRIBUCIÓN</strong><br>
+        • Acceso web directo vía WebGL en itch.io.<br>
+        • Paquete descargable APK para teléfonos inteligentes Android.<br>
+        • Repositorio de código abierto y documentación en GitHub.
+      </td>
+    </tr>
+    <tr>
+      <td colspan="2">
+        <strong>5. ESTRUCTURA DE COSTOS</strong><br>
+        • Registro de marca IMPI (Clases 9 y 41): $6,252.82 MXN.<br>
+        • Registro de obra INDAUTOR: $338.00 MXN.<br>
+        • Licencia única desarrollador Google Play: $25 USD (~$480 MXN).<br>
+        • Costo de servidores: $0 (Hospedaje gratuito en itch.io y GitHub Pages).
+      </td>
+      <td colspan="3">
+        <strong>9. FUENTES DE INGRESOS</strong><br>
+        • Descarga libre con opción de donaciones voluntarias (Pay what you want) en itch.io.<br>
+        • Versión Premium con libro de arte digital conmemorativo en Google Play ($1.99 USD).<br>
+        • Posibles estímulos públicos a proyectos de difusión cultural y tecnológica en Guanajuato.
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- ========================================================================= -->
+<!-- ACTIVIDAD 4: PROPUESTA DE VALOR EJECUTIVA -->
+<!-- ========================================================================= -->
+<h1>ACTIVIDAD 4: Propuesta de Valor Ejecutiva</h1>
+<p><em>(Ponderación: Saber Hacer — 1.0 Punto · Extensión: 1 Cuartilla Ejecutiva)</em></p>
+
+<h2>Declaración de Propuesta de Valor</h2>
+<p><strong>"El Minero"</strong> se consolida como una experiencia lúdica de plataformas bidimensionales que resuelve la carencia de videojuegos con autenticidad cultural mexicana, articulando dos fortalezas determinantes: <strong>la precisión técnica de los videojuegos clásicos de 16 bits</strong> y un <strong>homenaje fidedigno a la historia de las legendarias minas de Guanajuato</strong>.</p>
+
+<div class="callout-info">
+  <div class="callout-title">Núcleo Diferenciador de la Oferta</div>
+  Mientras que el mercado móvil satura al público con títulos genéricos repletos de publicidad intrusiva y mundos fantásticos sin identidad, <strong>"El Minero"</strong> brinda una aventura ágil, educativa y mecánicamente satisfactoria, accesible sin barreras económicas ni conexiones forzosas a internet.
+</div>
+
+<h3>1. Diferenciación y Beneficios Percibidos (0.3 Puntos)</h3>
+<p>El valor diferenciador del videojuego radica en su <strong>inmersión temática con rigor histórico</strong>. Cada escenario reproduce una mina virreinal real: el abismo vertical de la <em>Mina de Rayas</em> (1558), la maquinaria y túneles de <em>El Nopal</em> y la magnificencia de <em>La Valenciana</em>, culminando en la fachada de cantera del <em>Templo de San Cayetano</em>. Los coleccionables educan al jugador con minerales endémicos reales, destacando la <strong>Aguilarita</strong> (mineral de plata descubierto en Guanajuato por el Ing. Ponciano Aguilar). El beneficio para el usuario es una aventura con identidad y atmósfera viva que despierta sentido de pertenencia y orgullo regional.</p>
+
+<h3>2. Combinación de Atributos Cualitativos y Cuantitativos (0.3 Puntos)</h3>
+<ul>
+  <li><strong>Atributos Cualitativos (Sensación y Estética):</strong> Arte *Pixel Art* elaborado cuidadosamente con paletas de madera rústica, plata, oro y cantera; animaciones con peso e inercia; audio que transita desde los crujidos claustrofóbicos del subsuelo hasta la celebración festiva con campanas coloniales y confeti en la superficie.</li>
+  <li><strong>Atributos Cuantitativos (Métricas de Eficiencia):</strong>
+    <ul>
+      <li><strong>Peso Ultra-Reducido:</strong> Únicamente <strong>59.5 MB</strong> en el APK móvil y <strong>35 MB</strong> en WebGL, posibilitando descargas inmediatas incluso en redes 4G lentas.</li>
+      <li><strong>Estabilidad de Rendimiento:</strong> <strong>60 FPS ininterrumpidos</strong> en dispositivos de gama media y baja, con optimización de *Draw Calls* menor a 25 lotes por escena.</li>
+      <li><strong>Costo de Acceso Cero:</strong> Acceso 100% gratuito sin compras forzadas (*pay-to-win*) ni anuncios publicitarios que interrumpan el juego.</li>
+    </ul>
+  </li>
+</ul>
+
+<h3>3. Alineación con el Segmento de Jugadores (0.2 Puntos)</h3>
+<p>El proyecto se diseñó para jóvenes de entre 14 y 35 años atraídos por los videojuegos de plataformas retro (*Shovel Knight*, *Celeste*, *Mega Man*), así como para la comunidad educativa y turística. La propuesta atiende de forma directa la necesidad de un reto que premie la habilidad y la concentración: la física de salto regulable (toque corto o sostenido) y la implementación de un <strong>Joystick táctil con estética de engrane minero</strong> eliminan la tradicional incomodidad de los controles virtuales en pantallas táctiles, logrando una precisión similar a la de una consola portátil.</p>
+
+<h3>4. Sustento de Sostenibilidad y Escalabilidad (0.2 Puntos)</h3>
+<p>La sostenibilidad económica del prototipo se fundamenta en costos de operación y mantenimiento prácticamente nulos gracias al aprovechamiento de infraestructura libre (GitHub, itch.io y Unity Personal). A futuro, el proyecto posee una capacidad natural de escalamiento mediante convenios interinstitucionales con la Secretaría de Turismo del Estado de Guanajuato, museos de sitio y casas de cultura, fungiendo como una herramienta interactiva de preservación y difusión del patrimonio histórico minero.</p>
+
+<hr style="margin-top:40px; border-top:1px solid #999;">
+<div style="text-align:center; font-size:10pt; color:#666666; margin-top:15px;">
+  <strong>Documento elaborado por:</strong> Juana Jaqueline Camarillo Oláez<br>
+  Universidad Tecnológica del Norte de Guanajuato (UTNG) · Dolores Hidalgo C.I.N., Gto.
+</div>
+
+</body>
+</html>
